@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9-DOF Strapdown AHRS | Rayan Khan</title>
+<meta name="description" content="An attitude and heading reference system on an ESP32, with calibrated sensors, custom firmware and live 3D replay.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="9-DOF Strapdown AHRS | Rayan Khan">
+<meta property="og:description" content="An attitude and heading reference system on an ESP32, with calibrated sensors, custom firmware and live 3D replay.">
+<meta property="og:url" content="https://rayankhan2686.github.io/projects/strapdown-ahrs.html">
+<meta property="og:image" content="https://rayankhan2686.github.io/img/cover-ahrs.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Saira:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<script>
+  // Set the theme before the page paints.
+  (() => {
+    let t; try { t = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = t || 'light';
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Rayan Khan</a>
+    <nav class="links" id="links" aria-label="Sections">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button class="icon" id="theme" type="button" aria-label="Switch colour theme">Dark</button>
+    <button class="icon menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+  <div class="phead">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <h1>9-DOF Strapdown AHRS</h1>
+    <p class="lead">An attitude and heading reference system built from scratch: an ESP32 with a 9-axis IMU, custom firmware and two sensor-fusion filters.</p>
+    <div class="btns"><a class="btn main" href="https://github.com/rayankhan2686/strapdown-ahrs">View code on GitHub</a></div>
+    <dl class="meta"><div><dt>Dates</dt><dd>July to August 2026</dd></div><div><dt>Hardware</dt><dd>ESP32 Feather V2, ICM-20948</dd></div><div><dt>Tools</dt><dd>C++, Python</dd></div></dl>
+  </div>
+  <figure class="lede"><video controls playsinline preload="metadata" poster="../img/ahrs-demo-poster.jpg" src="../img/ahrs-demo.mp4"></video><figcaption class="cap">Live attitude estimate, driven by the board in my hand.</figcaption></figure>
+  <div class="stats"><div><b>2.4×</b><span>lower peak pitch error at gimbal lock</span></div><div><b>&lt;5°</b><span>yaw drift with 9 axes, down from over 40° with 6</span></div><div><b>61</b><span>unit tests</span></div></div>
+  <div class="parts">
+    <section class="part"><h2>Problem</h2><div><p>Estimate 3D attitude and heading from noisy, drifting sensors. Raw gyro integration alone drifts hundreds of degrees over ten minutes.</p></div></section>
+    <section class="part"><h2>Hardware and firmware</h2><div><p>An ESP32 Feather V2 reads an ICM-20948 9-axis IMU. I wrote firmware for UDP streaming and onboard flash logging. A Python host runs the filters and a 3D viewer that can replay a run.</p></div></section>
+    <section class="part"><h2>Heading</h2><div><p>With six axes there is no absolute heading reference, so yaw drifted more than 40°. Adding a calibrated magnetometer cut that to under 5°.</p></div></section>
+    <section class="part"><h2>Gimbal lock</h2><div><p>A complementary filter works in Euler angles, which break down near 90° pitch. In simulation its peak error reached 1.54°. A quaternion-based Madgwick filter stayed within 0.65° over the same maneuver, 2.4 times lower.</p></div></section>
+  </div>
+  <div class="shots" style="--ar:5/3">
+    <figure><a href="../img/ahrs-gimbal-lock-test.png"><img src="../img/ahrs-gimbal-lock-test.png" alt="Gimbal-lock test: both filters as pitch ramps to 90°." loading="lazy"></a><figcaption class="cap">Gimbal-lock test: both filters as pitch ramps to 90°.</figcaption></figure>
+    <figure><a href="../img/ahrs-drift-test.png"><img src="../img/ahrs-drift-test.png" alt="Drift test: gyro-only integration against the complementary filter over 600 s, in simulation." loading="lazy"></a><figcaption class="cap">Drift test: gyro-only integration against the complementary filter over 600 s, in simulation.</figcaption></figure>
+  </div>
+  <nav class="next" aria-label="More projects"><a href="basketball-return.html"><span>Previous</span>Autonomous Basketball Return</a><a href="airfoil-cfd.html"><span>Next</span>Airfoil Camber Study</a></nav>
+  </div>
+</main>
+<footer style="padding-top:28px">
+  <div class="wrap"><span>Rayan Khan, Rutgers University, New Brunswick</span><a href="#main">Back to top</a></div>
+</footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

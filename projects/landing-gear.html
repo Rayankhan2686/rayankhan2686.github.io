@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retractable Landing Gear | Rayan Khan</title>
+<meta name="description" content="An 11-part, quarter-scale landing gear assembly with a folding drag brace, designed in SolidWorks and checked in motion studies.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Retractable Landing Gear | Rayan Khan">
+<meta property="og:description" content="An 11-part, quarter-scale landing gear assembly with a folding drag brace, designed in SolidWorks and checked in motion studies.">
+<meta property="og:url" content="https://rayankhan2686.github.io/projects/landing-gear.html">
+<meta property="og:image" content="https://rayankhan2686.github.io/img/cover-gear.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Saira:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<script>
+  // Set the theme before the page paints.
+  (() => {
+    let t; try { t = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = t || 'light';
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Rayan Khan</a>
+    <nav class="links" id="links" aria-label="Sections">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button class="icon" id="theme" type="button" aria-label="Switch colour theme">Dark</button>
+    <button class="icon menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+  <div class="phead">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <h1>Retractable Landing Gear</h1>
+    <p class="lead">An 11-part, quarter-scale aircraft landing gear assembly with aft retraction, designed in SolidWorks. I used motion studies to clear the linkage and compared the strut under three load cases.</p>
+    <dl class="meta"><div><dt>Dates</dt><dd>December 2026</dd></div><div><dt>Tools</dt><dd>SolidWorks, Motion Analysis</dd></div><div><dt>Materials</dt><dd>4340 steel, 7075-T6 and 6061-T6 aluminum</dd></div></dl>
+  </div>
+  <figure class="lede"><video controls playsinline preload="metadata" poster="../img/landing-gear-poster.jpg" src="../img/landing-gear-motion.mp4"></video><figcaption class="cap">SolidWorks motion study: the drag brace folds as the strut swings aft, then extends again.</figcaption></figure>
+      <figure class="flow wide">
+        <svg id="gear" class="gear" viewBox="320 104 560 385" role="img" aria-label="Side view of a landing gear strut with a folding drag brace">
+          <g class="al"><rect x="356" y="150" width="488" height="8"/><g id="wheel"><circle r="40"/><circle r="4" class="hub"/></g></g>
+          <g class="st"><rect x="396" y="158" width="16" height="16"/><g id="strut"><rect x="590" y="207" width="18" height="232"/><rect x="586" y="207" width="26" height="137"/></g></g>
+          <g class="hs"><rect x="584" y="158" width="31" height="65"/><path d="M584 191h31"/></g>
+          <line id="up" class="b"/><line id="up-in" class="b in"/><line id="low" class="b"/><line id="low-in" class="b in"/>
+          <circle class="pin" cx="404" cy="166" r="4.5"/><circle class="pin" cx="599" cy="207" r="5.5"/><circle class="pin" id="knee" r="4.5"/><circle class="pin" id="collar" r="4.5"/>
+          <g class="key" transform="translate(660 262)"><rect class="ks" width="14" height="14"/><text x="23" y="12">4340 steel</text><rect class="kh" y="30" width="14" height="14"/><text x="23" y="42">7075-T6 aluminum</text><rect class="ka" y="60" width="14" height="14"/><text x="23" y="72">6061-T6 aluminum</text></g>
+        </svg>
+        <div class="ctl">
+          <div><label for="retract">Retract the gear</label><input id="retract" type="range" min="3.8" max="70.7" step="0.1" value="3.8"></div>
+          <output id="angle" for="retract">4°</output>
+        </div>
+        <figcaption>Drag the slider to move the linkage. Redrawn from the SolidWorks motion study. The number is the strut angle from vertical.</figcaption>
+      </figure>
+  <div class="stats"><div><b>11</b><span>parts in the assembly</span></div><div><b>1.53</b><span>yield safety factor in the governing case</span></div><div><b>3</b><span>load cases compared</span></div></div>
+  <div class="parts">
+    <section class="part"><h2>Problem</h2><div><p>Design a quarter-scale retractable landing gear that folds into a tight aircraft envelope and still carries several landing load cases.</p></div></section>
+    <section class="part"><h2>What I did</h2><div><p>I designed the 11-part assembly in SolidWorks, including the structural members and the retraction linkage. The strut swings aft to stow. A two-link drag brace runs from the mounting plate to a collar on the strut, nearly straight when the gear is down and folded when it is up.</p><p>The strut parts and pins are normalized 4340 steel. The brace links, collar and hanger are 7075-T6 aluminum, and the wheel and mounting plate are 6061-T6.</p></div></section>
+    <section class="part"><h2>What went wrong</h2><div><p>In the first motion study the drag brace hit the main strut during retraction. The mechanism looked fine deployed, but the interference stopped it from completing its travel. I revised the linkage geometry and checked it through the whole retraction cycle.</p></div></section>
+    <section class="part"><h2>How I tested it</h2><div><p>SolidWorks motion analysis confirmed the revised linkage runs clear in simulation. I then ran structural calculations for three load cases. Side loading governed the outer tube, with a minimum yield safety factor of 1.53.</p></div></section>
+    <section class="part"><h2>Takeaway</h2><div><p>A mechanism can meet its static strength requirements and still fail kinematically. I now check the full operating cycle early in a design.</p></div></section>
+  </div>
+  <div class="shots" style="--ar:4/3">
+    <figure><a href="../img/landing-gear-deployed.png"><img src="../img/landing-gear-deployed.png" alt="Gear down. The drag brace is extended." loading="lazy"></a><figcaption class="cap">Gear down. The drag brace is extended.</figcaption></figure>
+    <figure><a href="../img/landing-gear-stowed.png"><img src="../img/landing-gear-stowed.png" alt="Gear stowed beneath the mounting plate." loading="lazy"></a><figcaption class="cap">Gear stowed beneath the mounting plate.</figcaption></figure>
+  </div>
+  <nav class="next" aria-label="More projects"><a href="internship-tracker.html"><span>Previous</span>Internship Application Tracker</a><a href="gait-trainer.html"><span>Next</span>Adaptive Pediatric Gait Trainer</a></nav>
+  </div>
+</main>
+<footer style="padding-top:28px">
+  <div class="wrap"><span>Rayan Khan, Rutgers University, New Brunswick</span><a href="#main">Back to top</a></div>
+</footer>
+<script src="../js/site.js"></script>
+<script src="../js/landing-gear.js"></script>
+</body>
+</html>

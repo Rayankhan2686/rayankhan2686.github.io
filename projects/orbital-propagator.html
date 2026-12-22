@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two-Body Orbital Propagator | Rayan Khan</title>
+<meta name="description" content="A Python propagator with J2 perturbations, validated to 0.4% against analytical theory.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Two-Body Orbital Propagator | Rayan Khan">
+<meta property="og:description" content="A Python propagator with J2 perturbations, validated to 0.4% against analytical theory.">
+<meta property="og:url" content="https://rayankhan2686.github.io/projects/orbital-propagator.html">
+<meta property="og:image" content="https://rayankhan2686.github.io/img/cover-orbital.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Saira:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<script>
+  // Set the theme before the page paints.
+  (() => {
+    let t; try { t = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = t || 'light';
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Rayan Khan</a>
+    <nav class="links" id="links" aria-label="Sections">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button class="icon" id="theme" type="button" aria-label="Switch colour theme">Dark</button>
+    <button class="icon menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+  <div class="phead">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <h1>Two-Body Orbital Propagator</h1>
+    <p class="lead">A Python orbit propagator that accounts for Earth’s oblateness, validated to 0.4% against analytical theory.</p>
+    <div class="btns"><a class="btn main" href="https://github.com/rayankhan2686/orbital-propagator">View code on GitHub</a></div>
+    <dl class="meta"><div><dt>Dates</dt><dd>May to June 2026</dd></div><div><dt>Tools</dt><dd>Python, SciPy, NumPy, Matplotlib</dd></div></dl>
+  </div>
+  <figure class="lede"><img src="../img/orbital-j2-comparison.jpg" alt="J2-perturbed orbit against the unperturbed Keplerian orbit, ISS case over 5 days."><figcaption class="cap">J2-perturbed orbit against the unperturbed Keplerian orbit, ISS case over 5 days.</figcaption></figure>
+  <div class="stats"><div><b>0.4%</b><span>error against analytical nodal regression</span></div><div><b>3</b><span>orbit regimes: ISS, GEO and Molniya</span></div><div><b>~2,100</b><span>lines of Python</span></div></div>
+  <div class="parts">
+    <section class="part"><h2>Problem</h2><div><p>Model realistic satellite orbits that account for Earth’s oblateness.</p></div></section>
+    <section class="part"><h2>Approach</h2><div><p>The propagator integrates the two-body equations of motion with J2 perturbations using adaptive RK45. It also includes a Hohmann-transfer ΔV calculator and a GEO-altitude solver.</p></div></section>
+    <section class="part"><h2>Results</h2><div><p>Nodal regression matches analytical theory to 0.4% across ISS, GEO and Molniya orbits. Round-trip conversions between orbital elements and state vectors are accurate to better than 1×10⁻⁸.</p></div></section>
+    <section class="part"><h2>Next</h2><div><p>Add drag and solar-radiation-pressure perturbations, and more orbit regimes.</p></div></section>
+  </div>
+  <div class="shots" style="--ar:16/10">
+    <figure class="wide"><a href="../img/orbital-propagator.png"><img src="../img/orbital-propagator.png" alt="ISS, Molniya and GEO orbits computed by the propagator." loading="lazy"></a><figcaption class="cap">ISS, Molniya and GEO orbits computed by the propagator.</figcaption></figure>
+  </div>
+  <nav class="next" aria-label="More projects"><a href="follow-me-drone.html"><span>Previous</span>Vision-Based Follow-Me Drone</a><a href="internship-tracker.html"><span>Next</span>Internship Application Tracker</a></nav>
+  </div>
+</main>
+<footer style="padding-top:28px">
+  <div class="wrap"><span>Rayan Khan, Rutgers University, New Brunswick</span><a href="#main">Back to top</a></div>
+</footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

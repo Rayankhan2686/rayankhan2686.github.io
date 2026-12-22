@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vision-Based Follow-Me Drone | Rayan Khan</title>
+<meta name="description" content="A real-time controller that detects a person, estimates range and follows them, tested in ArduPilot’s flight simulator.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vision-Based Follow-Me Drone | Rayan Khan">
+<meta property="og:description" content="A real-time controller that detects a person, estimates range and follows them, tested in ArduPilot’s flight simulator.">
+<meta property="og:url" content="https://rayankhan2686.github.io/projects/follow-me-drone.html">
+<meta property="og:image" content="https://rayankhan2686.github.io/img/cover-drone.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Saira:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<script>
+  // Set the theme before the page paints.
+  (() => {
+    let t; try { t = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = t || 'light';
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Rayan Khan</a>
+    <nav class="links" id="links" aria-label="Sections">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button class="icon" id="theme" type="button" aria-label="Switch colour theme">Dark</button>
+    <button class="icon menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+  <div class="phead">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <h1>Vision-Based Follow-Me Drone</h1>
+    <p class="lead">A real-time “follow-me” drone controller in Python. It tracks a person with YOLOv8n and steers with a PID control loop, validated in ArduPilot SITL simulation.</p>
+    <dl class="meta"><div><dt>Dates</dt><dd>June to July 2026</dd></div><div><dt>Tools</dt><dd>Python, YOLOv8, OpenCV, ArduPilot SITL</dd></div></dl>
+  </div>
+  <figure class="lede"><img src="../img/follow-me-drone.jpg" alt="The tracker locked onto one person, with an estimated range of 3.5 m."><figcaption class="cap">The tracker locked onto one person, with an estimated range of 3.5 m.</figcaption></figure>
+  <div class="parts">
+    <section class="part"><h2>Approach</h2><div><p>The controller combines YOLOv8n tracking with a PID loop. A plugin architecture with abstract source and sink interfaces keeps the camera, tracking and control separate, so each backend can be swapped.</p></div></section>
+    <section class="part"><h2>Results</h2><div><p>Validated in ArduPilot SITL. The pipeline handles occlusion, uses a calibrated focal length for range estimation, and is covered by 32+ unit tests.</p></div></section>
+  </div>
+  <nav class="next" aria-label="More projects"><a href="pyfea.html"><span>Previous</span>pyFEA</a><a href="orbital-propagator.html"><span>Next</span>Two-Body Orbital Propagator</a></nav>
+  </div>
+</main>
+<footer style="padding-top:28px">
+  <div class="wrap"><span>Rayan Khan, Rutgers University, New Brunswick</span><a href="#main">Back to top</a></div>
+</footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aircraft Wing and Prototypes | Rayan Khan</title>
+<meta name="description" content="Structural design and fabrication for Rutgers’ AIAA Design/Build/Fly aircraft, from FEA to carbon fiber layup.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aircraft Wing and Prototypes | Rayan Khan">
+<meta property="og:description" content="Structural design and fabrication for Rutgers’ AIAA Design/Build/Fly aircraft, from FEA to carbon fiber layup.">
+<meta property="og:url" content="https://rayankhan2686.github.io/projects/aircraft-wing.html">
+<meta property="og:image" content="https://rayankhan2686.github.io/img/cover-wing.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Saira:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<script>
+  // Set the theme before the page paints.
+  (() => {
+    let t; try { t = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = t || 'light';
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Rayan Khan</a>
+    <nav class="links" id="links" aria-label="Sections">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button class="icon" id="theme" type="button" aria-label="Switch colour theme">Dark</button>
+    <button class="icon menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+  <div class="phead">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <h1>Aircraft Wing and Prototypes</h1>
+    <p class="lead">Structural design and fabrication for Rutgers University Airborne, the AIAA Design/Build/Fly team. I lead manufacturing, from SolidWorks models through CNC machining, 3D printing and carbon fiber layup.</p>
+    <dl class="meta"><div><dt>Role</dt><dd>Manufacturing Engineer Lead</dd></div><div><dt>Dates</dt><dd>September 2024 to present</dd></div><div><dt>Team</dt><dd>15 members on prototypes</dd></div><div><dt>Processes</dt><dd>CNC machining, 3D printing, carbon fiber layup</dd></div></dl>
+  </div>
+  <figure class="lede"><img src="../img/wing-flight.jpg" alt="The aircraft in flight."><figcaption class="cap">The aircraft in flight.</figcaption></figure>
+  <div class="row">
+    <figure style="flex-grow:1.546"><a href="../img/wing-table.jpg"><img src="../img/wing-table.jpg" alt="The aircraft at the 2025 AIAA Design/Build/Fly fly-off, seen from the tail." width="600" height="388"></a><figcaption class="cap">The aircraft at the 2025 AIAA Design/Build/Fly fly-off, seen from the tail.</figcaption></figure>
+    <figure style="flex-grow:1.477"><a href="../img/wing-stress.jpg"><img src="../img/wing-stress.jpg" alt="Stress plot from a SolidWorks simulation of the aircraft’s tail." width="440" height="298"></a><figcaption class="cap">Stress plot from a SolidWorks simulation of the aircraft’s tail.</figcaption></figure>
+  </div>
+  <div class="stats"><div><b>108</b><span>components in the wing assembly</span></div><div><b>2.0</b><span>factor of safety, verified with FEA</span></div><div><b>500</b><span>parts in the aircraft CAD assembly</span></div><div><b>18%</b><span>less assembly time</span></div><div><b>12%</b><span>less structural weight</span></div><div><b>8%</b><span>difference between predicted and measured deflection</span></div></div>
+  <div class="parts">
+    <section class="part"><h2>Problem</h2><div><p>The team needed a lightweight wing that could carry competition flight loads without giving up structural integrity or becoming too hard to build.</p></div></section>
+    <section class="part"><h2>What I did</h2><div><p>I led structural design of the 108-component wing assembly in SolidWorks, coordinating with a 15-member team across three design iterations. I also manage the models and drawings for the full 500-part aircraft.</p><p>I took part in the carbon fiber layups, CNC machining and 3D printing that turned the CAD into parts, and designed those parts around the limits of each process and the order of assembly.</p></div></section>
+    <section class="part"><h2>What went wrong</h2><div><p>In the first assembly, several wing ribs were hard to line up with the carbon fiber spar because small tolerances had stacked up. Instead of hand-fitting every rib, I revised the CAD geometry and developed an alignment fixture so each assembly came together the same way.</p></div></section>
+    <section class="part"><h2>How we tested it</h2><div><p>Finite element analysis gave a structural factor of safety of 2.0. We then distributed weights along the span to simulate aerodynamic load and measured wingtip deflection. It came within 8% of the FEA prediction.</p></div></section>
+    <section class="part"><h2>Results</h2><div><p>Across the project, assembly time fell 18% and structural weight fell 12%.</p></div></section>
+  </div>
+  <nav class="next" aria-label="More projects"><a href="delivery-robot.html"><span>Previous</span>Autonomous Delivery Robot</a><a href="basketball-return.html"><span>Next</span>Autonomous Basketball Return</a></nav>
+  </div>
+</main>
+<footer style="padding-top:28px">
+  <div class="wrap"><span>Rayan Khan, Rutgers University, New Brunswick</span><a href="#main">Back to top</a></div>
+</footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

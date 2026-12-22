@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rocket Launch Safety Simulator | Rayan Khan</title>
+<meta name="description" content="An Arduino launch-abort system that holds the countdown on its own when a sensor reading looks unsafe.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rocket Launch Safety Simulator | Rayan Khan">
+<meta property="og:description" content="An Arduino launch-abort system that holds the countdown on its own when a sensor reading looks unsafe.">
+<meta property="og:url" content="https://rayankhan2686.github.io/projects/rocket-launch-simulator.html">
+<meta property="og:image" content="https://rayankhan2686.github.io/img/cover-rocket.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Saira:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<script>
+  // Set the theme before the page paints.
+  (() => {
+    let t; try { t = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = t || 'light';
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Rayan Khan</a>
+    <nav class="links" id="links" aria-label="Sections">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button class="icon" id="theme" type="button" aria-label="Switch colour theme">Dark</button>
+    <button class="icon menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+  <div class="phead">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <h1>Rocket Launch Safety Simulator</h1>
+    <p class="lead">An Arduino launch-abort system that halts unsafe countdowns automatically, without relying on a person to call the abort.</p>
+    <dl class="meta"><div><dt>Role</dt><dd>Led a 6-person team</dd></div><div><dt>Dates</dt><dd>February to May 2026</dd></div><div><dt>Tools</dt><dd>Arduino, C++</dd></div></dl>
+  </div>
+  <figure class="lede"><img src="../img/rocket-launch-simulator.jpg" alt="The launch-abort breadboard, with its LCD readout."><figcaption class="cap">The launch-abort breadboard, with its LCD readout.</figcaption></figure>
+  <div class="parts">
+    <section class="part"><h2>Problem</h2><div><p>Halt unsafe rocket-launch countdowns automatically, without relying on a human to call the abort.</p></div></section>
+    <section class="part"><h2>Approach</h2><div><p>Proximity and temperature readings drive a state machine across armed, launch and abort. Any sensor fault, threshold breach or timeout defaults to an immediate hold.</p></div></section>
+    <section class="part"><h2>Results</h2><div><p>Abort detection in under 1 second, with fail-safe holds verified across fault, threshold and timeout cases.</p></div></section>
+  </div>
+  <nav class="next" aria-label="More projects"><a href="airfoil-cfd.html"><span>Previous</span>Airfoil Camber Study</a><a href="pyfea.html"><span>Next</span>pyFEA</a></nav>
+  </div>
+</main>
+<footer style="padding-top:28px">
+  <div class="wrap"><span>Rayan Khan, Rutgers University, New Brunswick</span><a href="#main">Back to top</a></div>
+</footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

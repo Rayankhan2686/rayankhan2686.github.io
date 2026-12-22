@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airfoil Camber Study | Rayan Khan</title>
+<meta name="description" content="87+ OpenFOAM simulations linking airfoil camber to lift. Abstract accepted for AIAA SciTech 2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Airfoil Camber Study | Rayan Khan">
+<meta property="og:description" content="87+ OpenFOAM simulations linking airfoil camber to lift. Abstract accepted for AIAA SciTech 2027.">
+<meta property="og:url" content="https://rayankhan2686.github.io/projects/airfoil-cfd.html">
+<meta property="og:image" content="https://rayankhan2686.github.io/img/cover-cfd.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Saira:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<script>
+  // Set the theme before the page paints.
+  (() => {
+    let t; try { t = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = t || 'light';
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Rayan Khan</a>
+    <nav class="links" id="links" aria-label="Sections">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button class="icon" id="theme" type="button" aria-label="Switch colour theme">Dark</button>
+    <button class="icon menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+  <div class="phead">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <h1>Airfoil Camber Study</h1>
+    <p class="lead">Undergraduate research on how camber changes lift, drag and stall for NACA 0012, 2412 and 4412 airfoils at Re = 2×10⁵. The abstract was accepted for AIAA SciTech 2027.</p>
+    <div class="btns"><a class="btn main" href="https://github.com/rayankhan2686/naca-airfoil-cfd">View code on GitHub</a></div>
+    <dl class="meta"><div><dt>Lab</dt><dd>Low-Reynolds-Number Aerodynamics Lab, Rutgers</dd></div><div><dt>Dates</dt><dd>October 2025 to August 2026</dd></div><div><dt>Tools</dt><dd>OpenFOAM, Python, ParaView, XFOIL</dd></div></dl>
+  </div>
+      <figure class="flow wide">
+        <div class="stage" id="stage">
+          <canvas width="112" height="77" aria-hidden="true"></canvas>
+          <svg viewBox="0 0 800 550" preserveAspectRatio="none" role="img" aria-label="Streamlines and pressure around a NACA airfoil"></svg>
+        </div>
+        <div class="ctl">
+          <div class="seg" role="group" aria-label="NACA airfoil">
+            <button type="button" data-foil="0012" aria-pressed="false">0012</button><button type="button" data-foil="2412" aria-pressed="false">2412</button><button type="button" data-foil="4412" aria-pressed="true">4412</button>
+          </div>
+          <div><label for="alpha">Angle of attack <span id="deg">4°</span></label><input id="alpha" type="range" min="-4" max="7" step="1" value="4"></div>
+          <output id="cl" for="alpha">C<sub>l</sub> 0.94</output>
+        </div>
+        <figcaption>Lift values are my OpenFOAM results at Re = 2×10⁵. The flow is a simpler inviscid solution, computed live. Blue is low pressure, red is high.</figcaption>
+      </figure>
+  <div class="stats"><div><b>87+</b><span>simulations, meshed and post-processed automatically</span></div><div><b>27%</b><span>higher maximum lift, NACA 4412 against 0012</span></div><div><b>5×</b><span>lift correction after tracing a mesh defect</span></div></div>
+  <div class="parts">
+    <section class="part"><h2>Method</h2><div><p>I automated OpenFOAM meshing and post-processing in Python, then ran 87+ steady RANS cases across the three airfoils and compared them against XFOIL.</p></div></section>
+    <section class="part"><h2>The mesh defect</h2><div><p>Early lift values came out about five times too low, while the solver ran normally and the residuals looked fine. I ruled out force directions, reference area, results parsing and geometry one at a time, which left the mesh.</p><p>snappyHexMesh had silently split the single spanwise cell in two, so a 2D case was no longer 2D. I rebuilt the mesh in blockMesh so its vertices snap to the airfoil with a guaranteed single-cell span. Lift on the NACA 0012 at 6° went from C<sub>l</sub> = 0.109 to 0.583.</p></div></section>
+    <section class="part"><h2>Findings</h2><div><p>Maximum lift rose 27% from the NACA 0012 to the NACA 4412. A mesh study showed that values at high angles still shift with refinement, so I trust the trend more than the exact numbers there.</p></div></section>
+  </div>
+  <div class="shots" style="--ar:4/3">
+    <figure><a href="../img/cfd-lift-curve.png"><img src="../img/cfd-lift-curve.png" alt="Lift curves for all three airfoils from the OpenFOAM sweep." loading="lazy"></a><figcaption class="cap">Lift curves for all three airfoils from the OpenFOAM sweep.</figcaption></figure>
+    <figure><a href="../img/cfd-airfoil-pressure.png"><img src="../img/cfd-airfoil-pressure.png" alt="Pressure field around a NACA 0012 at 9°, rendered in ParaView." loading="lazy"></a><figcaption class="cap">Pressure field around a NACA 0012 at 9°, rendered in ParaView.</figcaption></figure>
+  </div>
+  <nav class="next" aria-label="More projects"><a href="strapdown-ahrs.html"><span>Previous</span>9-DOF Strapdown AHRS</a><a href="rocket-launch-simulator.html"><span>Next</span>Rocket Launch Safety Simulator</a></nav>
+  </div>
+</main>
+<footer style="padding-top:28px">
+  <div class="wrap"><span>Rayan Khan, Rutgers University, New Brunswick</span><a href="#main">Back to top</a></div>
+</footer>
+<script src="../js/site.js"></script>
+<script src="../js/airfoil.js"></script>
+</body>
+</html>

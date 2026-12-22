@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pyFEA | Rayan Khan</title>
+<meta name="description" content="A 3D finite-element solver written from scratch in Python and checked against classical benchmarks.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="pyFEA | Rayan Khan">
+<meta property="og:description" content="A 3D finite-element solver written from scratch in Python and checked against classical benchmarks.">
+<meta property="og:url" content="https://rayankhan2686.github.io/projects/pyfea.html">
+<meta property="og:image" content="https://rayankhan2686.github.io/img/cover-pyfea.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Saira:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<script>
+  // Set the theme before the page paints.
+  (() => {
+    let t; try { t = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = t || 'light';
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Rayan Khan</a>
+    <nav class="links" id="links" aria-label="Sections">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button class="icon" id="theme" type="button" aria-label="Switch colour theme">Dark</button>
+    <button class="icon menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+  <div class="phead">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <h1>pyFEA</h1>
+    <p class="lead">A 3D linear static finite-element solver written from scratch in Python and checked against classical benchmarks, with no commercial FEA package.</p>
+    <div class="btns"><a class="btn main" href="https://github.com/rayankhan2686/pyfea">View code on GitHub</a></div>
+    <dl class="meta"><div><dt>Status</dt><dd>In progress</dd></div><div><dt>Tools</dt><dd>Python, NumPy, gmsh, PyVista, Streamlit</dd></div></dl>
+  </div>
+  <figure class="lede"><img src="../img/pyfea-2.png" alt="Von Mises stress on an L-bracket in the 3D viewer. The arrow marks the applied load."><figcaption class="cap">Von Mises stress on an L-bracket in the 3D viewer. The arrow marks the applied load.</figcaption></figure>
+  <div class="stats"><div><b>0.1%</b><span>tip deflection error against beam theory</span></div><div><b>Tet10</b><span>quadratic elements, plus linear Tet4</span></div><div><b>2,395</b><span>elements in the cantilever case</span></div></div>
+  <div class="parts">
+    <section class="part"><h2>Problem</h2><div><p>Understand finite element analysis from first principles instead of treating commercial solvers as black boxes.</p></div></section>
+    <section class="part"><h2>Approach</h2><div><p>Tet4 and Tet10 elements, sparse global stiffness assembly, von Mises stress recovery, gmsh meshing and a Streamlit 3D viewer.</p></div></section>
+    <section class="part"><h2>Tradeoffs</h2><div><p>Tet10 is the default even though Tet4 assembles faster. A linear Tet4 can only represent constant strain, so it needs a much finer mesh to resolve bending. The quadratic Tet10 captures that gradient with fewer elements.</p><p>Before solving, the assembled stiffness matrix is scanned for any free degree of freedom left with an all-zero row. This fast check catches a node left completely unconstrained. It does not catch a rigid-body mode coupled across several degrees of freedom, which would need a full rank or eigenvalue check.</p></div></section>
+    <section class="part"><h2>Results</h2><div><p>Cantilever (Tet10, 2,395 elements): tip deflection is within 0.1% of Euler-Bernoulli theory. Root stress under-predicts by 11.3%, because nodal averaging and the boundary layer at the clamped root both blur the true peak.</p><p>Plate with a hole: the stress-concentration factor is 2.72 against the Pilkey finite-width reference of 2.51, about 8% high.</p></div></section>
+    <section class="part"><h2>Next</h2><div><p>More element types and validation cases.</p></div></section>
+  </div>
+  <div class="shots" style="--ar:2/1">
+    <figure class="wide"><a href="../img/pyfea-1.png"><img src="../img/pyfea-1.png" alt="Results panel and 3D viewer." loading="lazy"></a><figcaption class="cap">Results panel and 3D viewer.</figcaption></figure>
+    <figure><a href="../img/pyfea-3.png"><img src="../img/pyfea-3.png" alt="Material, mesh estimates and boundary conditions." loading="lazy"></a><figcaption class="cap">Material, mesh estimates and boundary conditions.</figcaption></figure>
+    <figure><a href="../img/pyfea-4.png"><img src="../img/pyfea-4.png" alt="Geometry upload and bounding-box summary." loading="lazy"></a><figcaption class="cap">Geometry upload and bounding-box summary.</figcaption></figure>
+  </div>
+  <nav class="next" aria-label="More projects"><a href="rocket-launch-simulator.html"><span>Previous</span>Rocket Launch Safety Simulator</a><a href="follow-me-drone.html"><span>Next</span>Vision-Based Follow-Me Drone</a></nav>
+  </div>
+</main>
+<footer style="padding-top:28px">
+  <div class="wrap"><span>Rayan Khan, Rutgers University, New Brunswick</span><a href="#main">Back to top</a></div>
+</footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

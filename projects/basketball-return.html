@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autonomous Basketball Return | Rayan Khan</title>
+<meta name="description" content="A belt-driven turntable that finds the shooter with a camera and turns to aim the return pass.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Autonomous Basketball Return | Rayan Khan">
+<meta property="og:description" content="A belt-driven turntable that finds the shooter with a camera and turns to aim the return pass.">
+<meta property="og:url" content="https://rayankhan2686.github.io/projects/basketball-return.html">
+<meta property="og:image" content="https://rayankhan2686.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Saira:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<script>
+  // Set the theme before the page paints.
+  (() => {
+    let t; try { t = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = t || 'light';
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Rayan Khan</a>
+    <nav class="links" id="links" aria-label="Sections">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button class="icon" id="theme" type="button" aria-label="Switch colour theme">Dark</button>
+    <button class="icon menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+  <div class="phead">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <h1>Autonomous Basketball Return</h1>
+    <p class="lead">A belt-driven turntable that finds the shooter with a camera and turns to aim the return pass.</p>
+    <dl class="meta"><div><dt>Dates</dt><dd>August 2026</dd></div><div><dt>Tools</dt><dd>SolidWorks, ESP32, Python, YOLOv8</dd></div><div><dt>Actuator</dt><dd>NEMA 17 stepper motor</dd></div></dl>
+  </div>
+  <div class="stats"><div><b>±1.8°</b><span>aim at distances of 6 to 20 ft</span></div><div><b>0.9°</b><span>turntable angular resolution</span></div><div><b><1.5 s</b><span>response time</span></div></div>
+  <div class="parts">
+    <section class="part"><h2>Mechanism</h2><div><p>I designed a belt-driven turntable in SolidWorks. A NEMA 17 stepper motor turns it with 0.9° angular resolution.</p></div></section>
+    <section class="part"><h2>Control</h2><div><p>An ESP32 drives the turntable, with a response time under 1.5 seconds.</p></div></section>
+    <section class="part"><h2>Finding the shooter</h2><div><p>YOLOv8 detects the people in view and the system locks onto one shooter. A calibrated camera-to-floor mapping turns the position of their feet into an angle and distance from the hoop, which the turntable can steer to.</p></div></section>
+    <section class="part"><h2>Result</h2><div><p>Returns are aimed within ±1.8° at distances of 6 to 20 ft.</p></div></section>
+  </div>
+  <nav class="next" aria-label="More projects"><a href="aircraft-wing.html"><span>Previous</span>Aircraft Wing and Prototypes</a><a href="strapdown-ahrs.html"><span>Next</span>9-DOF Strapdown AHRS</a></nav>
+  </div>
+</main>
+<footer style="padding-top:28px">
+  <div class="wrap"><span>Rayan Khan, Rutgers University, New Brunswick</span><a href="#main">Back to top</a></div>
+</footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Internship Application Tracker | Rayan Khan</title>
+<meta name="description" content="A tool that gathers postings from 75+ companies and ranks them for fit using the Claude API.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Internship Application Tracker | Rayan Khan">
+<meta property="og:description" content="A tool that gathers postings from 75+ companies and ranks them for fit using the Claude API.">
+<meta property="og:url" content="https://rayankhan2686.github.io/projects/internship-tracker.html">
+<meta property="og:image" content="https://rayankhan2686.github.io/img/cover-tracker.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Saira:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<script>
+  // Set the theme before the page paints.
+  (() => {
+    let t; try { t = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = t || 'light';
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Rayan Khan</a>
+    <nav class="links" id="links" aria-label="Sections">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button class="icon" id="theme" type="button" aria-label="Switch colour theme">Dark</button>
+    <button class="icon menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+  <div class="phead">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <h1>Internship Application Tracker</h1>
+    <p class="lead">A tool that gathers internship postings from 75+ companies, ranks them for fit and tracks each application.</p>
+    <dl class="meta"><div><dt>Role</dt><dd>Solo project</dd></div><div><dt>Tools</dt><dd>Python, SQLite, Playwright, Claude API</dd></div></dl>
+  </div>
+  <figure class="lede"><img src="../img/tracker-dashboard.png" alt="Ranked results view."><figcaption class="cap">Ranked results view.</figcaption></figure>
+  <div class="parts">
+    <section class="part"><h2>Problem</h2><div><p>Searching dozens of company career pages by hand, with no single place to track fit or application status.</p></div></section>
+    <section class="part"><h2>Approach</h2><div><p>The tool pulls postings from the Greenhouse, Lever and Ashby job-board APIs, plus a Playwright scraper for Workday. It stores them in SQLite and uses the Claude API to score each one against a candidate profile.</p></div></section>
+    <section class="part"><h2>Results</h2><div><p>Tracks 75+ companies through the full application lifecycle in one ranked, searchable place.</p></div></section>
+    <section class="part"><h2>Next</h2><div><p>Add more companies.</p></div></section>
+  </div>
+  <nav class="next" aria-label="More projects"><a href="orbital-propagator.html"><span>Previous</span>Two-Body Orbital Propagator</a><a href="landing-gear.html"><span>Next</span>Retractable Landing Gear</a></nav>
+  </div>
+</main>
+<footer style="padding-top:28px">
+  <div class="wrap"><span>Rayan Khan, Rutgers University, New Brunswick</span><a href="#main">Back to top</a></div>
+</footer>
+<script src="../js/site.js"></script>
+</body>
+</html>
